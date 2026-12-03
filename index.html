@@ -18,9 +18,6 @@
 <meta property="og:url" content="https://vertecimentsconsulting.com/">
 <meta property="og:image" content="https://vertecimentsconsulting.com/wp-content/uploads/2025/04/verticement-slide-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Verteciments Consulting | Cement Consultancy in Kenya">
-<meta name="twitter:description" content="Improve cement quality, reduce clinker use and strengthen plant performance.">
-<meta name="twitter:image" content="https://vertecimentsconsulting.com/wp-content/uploads/2025/04/verticement-slide-1.jpg">
 
 <link rel="icon" href="https://vertecimentsconsulting.com/wp-content/uploads/2025/04/with_clear_background_logo__1_-removebg-preview-150x150.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,25 +35,14 @@
   "logo": "https://vertecimentsconsulting.com/wp-content/uploads/2025/04/with_clear_background_logo__1_-removebg-preview.png",
   "description": "Cement consultancy firm in Kenya specializing in production optimization, quality assurance, low-carbon cement and sustainable product development.",
   "telephone": "+254721788079",
-  "areaServed": {
-    "@type": "Country",
-    "name": "Kenya"
-  },
-  "knowsAbout": [
-    "Cement production optimization",
-    "Low-carbon cement",
-    "Supplementary cementitious materials",
-    "Grinding aids and cement additives",
-    "Concrete admixtures",
-    "Laboratory standardization"
-  ]
+  "areaServed": { "@type": "Country", "name": "Kenya" },
+  "knowsAbout": ["Cement production optimization","Low-carbon cement","Supplementary cementitious materials","Grinding aids and cement additives","Concrete admixtures","Laboratory standardization"]
 }
 </script>
 
 <style>
 :root {
   color-scheme: light;
-
   --ink: #0d1f16;
   --ink-2: #1c3a29;
   --forest: #0a2e1d;
@@ -140,8 +126,7 @@ input:focus-visible,
 .skip-link {
   position: fixed;
   z-index: 10000;
-  top: 12px;
-  left: 12px;
+  top: 12px; left: 12px;
   transform: translateY(-160%);
   padding: 12px 20px;
   border-radius: 100px;
@@ -153,7 +138,6 @@ input:focus-visible,
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* Type */
 .h2 {
   font-family: var(--font-serif);
   font-size: clamp(1.9rem, 3.6vw, 3rem);
@@ -178,8 +162,7 @@ input:focus-visible,
   text-transform: uppercase;
 }
 .eyebrow::before {
-  width: 20px;
-  height: 2px;
+  width: 20px; height: 2px;
   border-radius: 2px;
   background: var(--forest);
   content: "";
@@ -247,18 +230,18 @@ input:focus-visible,
   color: var(--forest);
 }
 
-/* Header */
+/* Header — solid so the logo pops */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1000;
-  background: rgba(10,46,29,.55);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  transition: background-color .3s ease;
+  background: var(--forest);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: box-shadow .3s ease;
 }
-.site-header.scrolled { background: rgba(10,46,29,.94); }
+.site-header.scrolled {
+  box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.15);
+}
 .header-inner {
   display: flex;
   min-height: 76px;
@@ -275,12 +258,13 @@ input:focus-visible,
 }
 .logo img {
   width: auto;
-  height: 48px;
+  height: 52px;
   border-radius: 6px;
   object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.25));
   transition: height .3s ease;
 }
-.site-header.scrolled .logo img { height: 44px; }
+.site-header.scrolled .logo img { height: 48px; }
 
 .nav-toggle {
   display: none;
@@ -299,8 +283,7 @@ input:focus-visible,
 .nav-toggle-icon::after {
   position: relative;
   display: block;
-  width: 20px;
-  height: 2px;
+  width: 20px; height: 2px;
   margin-inline: auto;
   border-radius: 2px;
   background: currentColor;
@@ -312,7 +295,7 @@ input:focus-visible,
   content: "";
 }
 .nav-toggle-icon::before { top: -6px; }
-.nav-toggle-icon::after { top: 6px; }
+.nav-toggle-icon::after  { top: 6px; }
 
 .main-nav > ul {
   display: flex;
@@ -333,7 +316,7 @@ input:focus-visible,
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: color .18s ease, background-color .18s ease;
+  transition: color .18s ease;
 }
 .main-nav a:hover,
 .main-nav .sub-toggle:hover,
@@ -341,8 +324,7 @@ input:focus-visible,
 
 .has-sub { position: relative; }
 .sub-toggle::after {
-  width: 6px;
-  height: 6px;
+  width: 6px; height: 6px;
   margin: -3px 0 0 9px;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
@@ -436,7 +418,7 @@ input:focus-visible,
   }
 }
 
-/* Hero and animated background images */
+/* Hero */
 .hero {
   position: relative;
   isolation: isolate;
@@ -478,33 +460,20 @@ input:focus-visible,
     linear-gradient(90deg, rgba(6,26,16,.7) 0%, rgba(6,26,16,.2) 70%);
   content: "";
 }
-/* Animated lime light sweep over the hero imagery */
 .hero::after {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(184,242,106,.10) 45%,
-    transparent 65%
-  );
+  background: linear-gradient(115deg, transparent 20%, rgba(184,242,106,.10) 45%, transparent 65%);
   background-size: 220% 100%;
   animation: heroLightSweep 9s ease-in-out infinite;
   content: "";
   pointer-events: none;
 }
 @keyframes heroLightSweep {
-  0%, 100% {
-    background-position: 100% 0;
-    opacity: .25;
-  }
-  50% {
-    background-position: 0 0;
-    opacity: .8;
-  }
+  0%, 100% { background-position: 100% 0; opacity: .25; }
+  50%      { background-position: 0 0;   opacity: .8; }
 }
-
 .hero-inner {
   position: relative;
   width: 100%;
@@ -576,10 +545,7 @@ input:focus-visible,
 .hero-content > *:nth-child(3) { animation-delay: .36s; }
 .hero-content > *:nth-child(4) { animation-delay: .48s; }
 .hero-content > *:nth-child(5) { animation-delay: .6s; }
-
-@keyframes heroEnter {
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes heroEnter { to { opacity: 1; transform: translateY(0); } }
 
 .slide-dots {
   position: absolute;
@@ -590,8 +556,7 @@ input:focus-visible,
   gap: 8px;
 }
 .slide-dots button {
-  width: 9px;
-  height: 9px;
+  width: 9px; height: 9px;
   padding: 0;
   border: 1.5px solid rgba(255,255,255,.55);
   border-radius: 100px;
@@ -634,8 +599,7 @@ input:focus-visible,
 .strip-item:hover { background: var(--paper-2); }
 .strip-icon {
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 40px; height: 40px;
   place-items: center;
   border-radius: 10px;
   background: var(--lime-soft);
@@ -665,14 +629,6 @@ input:focus-visible,
   gap: 18px;
   margin-bottom: clamp(40px, 5vw, 64px);
 }
-.section-head-row {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, .7fr);
-  align-items: end;
-  gap: 40px;
-  margin-bottom: clamp(40px, 5vw, 64px);
-}
-.section-head-row .lead { margin: 0; }
 
 /* Intro */
 .intro { background: var(--paper); }
@@ -745,7 +701,6 @@ input:focus-visible,
   background: var(--lime);
   color: var(--forest);
 }
-
 .intro-body p {
   margin-bottom: 22px;
   color: var(--sage);
@@ -775,10 +730,8 @@ input:focus-visible,
 }
 .checks li::before {
   position: absolute;
-  top: 1px;
-  left: 0;
-  width: 16px;
-  height: 16px;
+  top: 1px; left: 0;
+  width: 16px; height: 16px;
   border-radius: 50%;
   background: var(--lime);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a2e1d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
@@ -788,154 +741,103 @@ input:focus-visible,
   content: "";
 }
 
-/* Expertise tabs */
+/* ---------- EXPERTISE (sticky two-column editorial) ---------- */
 .expertise { background: var(--paper-2); }
-.tabs { max-width: 960px; margin-inline: auto; }
-.tab-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  background: var(--paper);
-}
-.tab-btn {
-  flex: 1 1 auto;
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 100px;
-  background: transparent;
-  color: var(--sage);
-  font-size: .86rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color .2s ease, color .2s ease;
-}
-.tab-btn:hover { color: var(--forest); }
-.tab-btn[aria-selected="true"] {
-  background: var(--forest);
-  color: var(--paper);
-}
-.tab-panel {
-  position: relative;
+.expertise-layout {
   display: grid;
-  min-height: 200px;
-  align-content: center;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+.expertise-head {
+  position: sticky;
+  top: 110px;
+}
+.expertise-head .h2 { margin: 16px 0 20px; }
+.expertise-list {
+  border-top: 1px solid var(--line);
+}
+.expertise-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
   gap: 20px;
-  padding: clamp(28px, 4vw, 48px);
-  padding-left: clamp(32px, 5vw, 56px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
 }
-.tab-panel::before {
-  position: absolute;
-  top: 24px;
-  bottom: 24px;
-  left: 0;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--lime);
-  content: "";
-}
-.tab-panel[hidden] { display: none; }
-.tab-panel p {
-  max-width: 60ch;
-  color: var(--ink-2);
+.expertise-item-num {
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height: 1.45;
-  letter-spacing: -.01em;
-}
-.tab-panel strong {
-  color: var(--forest);
-  font-style: italic;
-  font-weight: 600;
-}
-
-/* Benefits */
-.benefits { background: var(--paper); }
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.benefit {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 32px 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
-  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-.benefit:hover {
-  transform: translateY(-2px);
-  border-color: var(--forest);
-  box-shadow: var(--shadow);
-}
-.benefit-num {
-  color: var(--forest);
-  font-family: var(--font-serif);
-  font-size: 2.25rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.02em;
-}
-.benefit h3 {
-  color: var(--ink);
-  font-family: var(--font-sans);
   font-size: 1rem;
-  font-weight: 600;
-}
-.benefit p {
+  font-weight: 500;
   color: var(--sage);
-  font-size: .9rem;
-  line-height: 1.6;
+  letter-spacing: .04em;
+  padding-top: 6px;
+}
+.expertise-item-body h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 8px;
+  letter-spacing: -.005em;
+}
+.expertise-item-body p {
+  font-size: .93rem;
+  color: var(--sage);
+  line-height: 1.65;
+  max-width: 54ch;
 }
 
-/* Scrolling expertise strip */
-.marquee {
-  overflow: hidden;
-  padding: 16px 0;
-  background: var(--forest);
-  border-block: 1px solid rgba(255,255,255,.08);
+/* ---------- BENEFITS (sticky two-column editorial) ---------- */
+.benefits { background: var(--paper); }
+.benefits-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 50s linear infinite;
+.benefits-head {
+  position: sticky;
+  top: 110px;
 }
-.marquee-track span {
-  display: inline-flex;
-  align-items: center;
-  color: rgba(251,250,246,.7);
+.benefits-head .h2 { margin: 16px 0 20px; }
+.benefits-list {
+  border-top: 1px solid var(--line);
+}
+.benefit-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+.benefit-row-num {
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
-  font-style: italic;
-  white-space: nowrap;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--forest);
+  letter-spacing: -.02em;
+  line-height: 1;
+  padding-top: 4px;
 }
-.marquee-track span::after {
-  width: 6px;
-  height: 6px;
-  margin-inline: 28px;
-  border-radius: 50%;
-  background: var(--lime);
-  content: "";
+.benefit-row h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -.005em;
 }
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+.benefit-row p {
+  font-size: .95rem;
+  color: var(--sage);
+  line-height: 1.65;
+  max-width: 54ch;
 }
 
-/* Services */
+/* ---------- SERVICES (dark, numbered rows) ---------- */
 .services {
   background:
-    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(184,242,106,.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 0%, rgba(184,242,106,.09), transparent 60%),
     var(--forest);
   color: var(--paper);
 }
@@ -943,133 +845,183 @@ input:focus-visible,
 .services .eyebrow::before { background: var(--lime); }
 .services .h2 { color: var(--paper); }
 .services .lead { color: rgba(251,250,246,.72); }
-.services-grid {
+.services-list {
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.service-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: 64px 1fr auto;
+  gap: 28px;
+  align-items: start;
+  padding: 32px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color .25s ease, padding .25s ease;
 }
-.service-card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 32px 28px;
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: var(--radius-lg);
-  background: rgba(255,255,255,.035);
-  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+.service-row:hover {
+  background: rgba(255,255,255,.03);
+  padding-left: 20px;
+  padding-right: 20px;
 }
-.service-card:hover {
-  border-color: rgba(184,242,106,.3);
-  background: rgba(255,255,255,.06);
-  transform: translateY(-2px);
-}
-.service-card .num {
-  align-self: flex-start;
-  padding: 5px 11px;
-  border: 1px solid rgba(184,242,106,.28);
-  border-radius: 100px;
+.service-row-num {
+  font-family: var(--font-serif);
+  font-size: 1rem;
   color: var(--lime);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .14em;
+  padding-top: 6px;
+  letter-spacing: .04em;
 }
-.service-card h3 {
-  color: var(--paper);
-  font-size: 1.3rem;
+.service-row-body h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
   font-weight: 500;
+  color: var(--paper);
+  margin-bottom: 10px;
+  letter-spacing: -.01em;
   line-height: 1.25;
 }
-.service-card p,
-.service-card li {
-  color: rgba(251,250,246,.7);
-  font-size: .9rem;
+.service-row-body p {
+  font-size: .95rem;
+  color: rgba(251,250,246,.72);
   line-height: 1.65;
+  max-width: 62ch;
 }
-.service-card ul { display: grid; gap: 8px; margin-top: 2px; }
-.service-card li { position: relative; padding-left: 16px; }
-.service-card li::before {
+.service-row-body ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.service-row-body li {
+  position: relative;
+  padding-left: 18px;
+  font-size: .9rem;
+  color: rgba(251,250,246,.72);
+  line-height: 1.55;
+}
+.service-row-body li::before {
   position: absolute;
-  top: 9px;
-  left: 0;
-  width: 5px;
-  height: 5px;
+  top: 9px; left: 0;
+  width: 5px; height: 5px;
   border-radius: 50%;
   background: var(--lime);
   content: "";
 }
-.service-card strong { color: var(--paper); font-weight: 600; }
-.service-card .more {
+.service-row-body strong { color: var(--paper); font-weight: 600; }
+.service-row-link {
+  align-self: center;
   display: inline-flex;
-  align-self: flex-start;
   align-items: center;
   gap: 8px;
-  margin-top: auto;
-  padding-top: 6px;
   color: var(--lime);
   font-size: .84rem;
   font-weight: 600;
-  text-decoration: none;
+  white-space: nowrap;
 }
-.service-card .more .arrow { transition: transform .2s ease; }
-.service-card .more:hover .arrow { transform: translateX(4px); }
+.service-row .arrow { transition: transform .2s ease; }
+.service-row:hover .arrow { transform: translateX(4px); }
 .services-cta {
   display: flex;
   justify-content: center;
   margin-top: 40px;
 }
 
-/* CTA */
+/* ---------- CTA (split with contact card) ---------- */
 .cta-section {
-  padding-block: clamp(56px, 7vw, 88px);
+  padding-block: clamp(64px, 8vw, 96px);
   background: var(--paper);
 }
-.cta-inner {
+.cta-card {
   position: relative;
   isolation: isolate;
   max-width: var(--max);
   margin-inline: auto;
-  padding: clamp(48px, 7vw, 80px) clamp(24px, 4vw, 64px);
+  padding: clamp(40px, 6vw, 72px) clamp(28px, 5vw, 64px);
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background: var(--paper-2);
-  text-align: center;
+  background: linear-gradient(135deg, var(--forest) 0%, #0f3d27 55%, var(--forest-2) 100%);
+  color: var(--paper);
 }
-.cta-inner::before {
+.cta-card::before {
   position: absolute;
   z-index: -1;
-  top: -40%;
+  top: -45%;
   right: -15%;
-  width: 460px;
+  width: 520px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(184,242,106,.3), transparent 65%);
+  background: radial-gradient(circle, rgba(184,242,106,.22), transparent 65%);
   content: "";
-  filter: blur(8px);
+  filter: blur(10px);
 }
-.cta-inner .eyebrow {
-  justify-content: center;
-  margin-bottom: 18px;
+.cta-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(36px, 5vw, 64px);
+  align-items: center;
 }
-.cta-inner .eyebrow::before { display: none; }
-.cta-inner h2 {
-  max-width: 22ch;
-  margin: 0 auto 18px;
-  color: var(--forest);
-  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+.cta-content .eyebrow {
+  color: var(--lime);
+  margin-bottom: 16px;
+}
+.cta-content .eyebrow::before { background: var(--lime); }
+.cta-content h2 {
+  color: var(--paper);
+  font-size: clamp(1.85rem, 3.4vw, 2.7rem);
   font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  margin-bottom: 18px;
+  max-width: 20ch;
 }
-.cta-inner p {
-  max-width: 50ch;
-  margin: 0 auto 32px;
-  color: var(--sage);
+.cta-content p {
+  color: rgba(251,250,246,.75);
   font-size: 1rem;
+  line-height: 1.65;
+  max-width: 44ch;
+  margin-bottom: 28px;
 }
-.cta-inner .btn-row {
+.cta-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
+}
+.cta-contact {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.cta-contact-label {
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 14px;
+}
+.cta-contact a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  text-decoration: none;
+  color: var(--paper);
+  font-size: .95rem;
+  font-weight: 500;
+  border-top: 1px solid rgba(255,255,255,.08);
+  transition: color .2s ease;
+}
+.cta-contact a:hover { color: var(--lime); }
+.cta-contact svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--lime);
 }
 
 /* Footer */
@@ -1163,13 +1115,12 @@ input:focus-visible,
   box-shadow: 0 10px 26px rgba(37,211,102,.45);
 }
 .wa-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 20px; height: 20px;
   flex-shrink: 0;
   fill: currentColor;
 }
 
-/* Scroll reveal */
+/* Reveal */
 .js .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -1181,7 +1132,6 @@ input:focus-visible,
   transform: none;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -1198,15 +1148,17 @@ input:focus-visible,
     transition: opacity .4s ease;
   }
   .hero::after { animation: none; }
-  .marquee-track { animation: none; }
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
   .intro-grid { grid-template-columns: 1fr; }
   .intro-media { max-width: 560px; }
-  .benefits-grid { grid-template-columns: 1fr; }
-  .section-head-row { grid-template-columns: 1fr; gap: 18px; }
+  .expertise-layout,
+  .benefits-layout { grid-template-columns: 1fr; gap: 32px; }
+  .expertise-head,
+  .benefits-head { position: static; }
+  .cta-layout { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
 }
 
@@ -1216,13 +1168,17 @@ input:focus-visible,
     border-top: 1px solid var(--line);
     border-left: 0;
   }
-  .services-grid { grid-template-columns: 1fr; }
   .checks { grid-template-columns: 1fr; }
-  .tab-list {
-    flex-direction: column;
-    border-radius: var(--radius);
+  .service-row {
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding: 26px 8px;
   }
-  .tab-btn { width: 100%; text-align: left; }
+  .service-row-link {
+    grid-column: 2;
+    align-self: flex-start;
+    margin-top: 6px;
+  }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1242,7 +1198,8 @@ input:focus-visible,
   }
   .strip { margin-top: -36px; }
   .strip-item { padding: 26px 22px; }
-  .cta-inner { padding: 44px 22px; border-radius: var(--radius-lg); }
+  .cta-card { padding: 40px 22px; border-radius: var(--radius-lg); }
+  .cta-contact { padding: 20px 22px; }
   .wa-btn {
     width: 52px;
     justify-content: center;
@@ -1250,8 +1207,6 @@ input:focus-visible,
   }
   .wa-btn span { display: none; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-  .marquee-track span { font-size: 1rem; }
-  .marquee-track span::after { margin-inline: 20px; }
 }
 </style>
 </head>
@@ -1263,10 +1218,10 @@ input:focus-visible,
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="Verteciments Consulting home">
       <img
-        src="https://vertecimentsconsulting.com/wp-content/uploads/2025/04/logo-3.jpg"
+        src="https://vertecimentsconsulting.com/wp-content/uploads/2025/04/with_clear_background_logo__1_-removebg-preview.png"
         width="500"
         height="355"
-        alt=""
+        alt="Verteciments Consulting"
         fetchpriority="high">
     </a>
 
@@ -1444,147 +1399,166 @@ input:focus-visible,
     </div>
   </section>
 
+  <!-- ================= EXPERTISE (sticky two-column editorial) ================= -->
   <section class="section expertise" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="section-head" style="margin-inline:auto;text-align:center;">
-        <span class="eyebrow" style="justify-content:center;">Our expertise</span>
-        <h2 class="h2" id="why-title" style="margin-inline:auto;">
-          Why choose Verteciments Consulting?
-        </h2>
-        <p class="lead" style="margin-inline:auto;text-align:center;">
-          Practical, science-backed support for the cement and construction industry.
-        </p>
-      </div>
-
-      <div class="tabs" id="expertiseTabs">
-        <div class="tab-list" role="tablist" aria-label="Areas of expertise">
-          <button class="tab-btn" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Sustainable formulations</button>
-          <button class="tab-btn" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Alternative materials</button>
-          <button class="tab-btn" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Durability and repair</button>
-          <button class="tab-btn" type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">R&amp;D and innovation</button>
-          <button class="tab-btn" type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Quality and optimization</button>
+      <div class="expertise-layout">
+        <div class="expertise-head reveal">
+          <span class="eyebrow">Our expertise</span>
+          <h2 class="h2" id="why-title">Why choose Verteciments Consulting?</h2>
+          <p class="lead">
+            Practical, science-backed support for the cement and construction industry —
+            from formulation to plant floor.
+          </p>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
-          <p>Developing <strong>lower-carbon cement formulations</strong> to reduce emissions while meeting performance requirements.</p>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
-          <p>Assessing agricultural and industrial materials for use as <strong>supplementary cementitious materials</strong>.</p>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
-          <p>Exploring repair approaches intended to help <strong>extend the service life</strong> of concrete structures.</p>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
-          <p>Supporting product development, testing and <strong>commercialization</strong>.</p>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden>
-          <p>Improving manufacturing efficiency, product quality and compliance through <strong>applied materials science</strong>.</p>
-        </div>
+        <ul class="expertise-list reveal">
+          <li class="expertise-item">
+            <span class="expertise-item-num" aria-hidden="true">01</span>
+            <div class="expertise-item-body">
+              <h3>Sustainable formulations</h3>
+              <p>Developing lower-carbon cement formulations to reduce emissions while meeting performance requirements.</p>
+            </div>
+          </li>
+          <li class="expertise-item">
+            <span class="expertise-item-num" aria-hidden="true">02</span>
+            <div class="expertise-item-body">
+              <h3>Alternative materials</h3>
+              <p>Assessing agricultural and industrial materials for use as supplementary cementitious materials.</p>
+            </div>
+          </li>
+          <li class="expertise-item">
+            <span class="expertise-item-num" aria-hidden="true">03</span>
+            <div class="expertise-item-body">
+              <h3>Durability and repair</h3>
+              <p>Exploring repair approaches intended to help extend the service life of concrete structures.</p>
+            </div>
+          </li>
+          <li class="expertise-item">
+            <span class="expertise-item-num" aria-hidden="true">04</span>
+            <div class="expertise-item-body">
+              <h3>R&amp;D and innovation</h3>
+              <p>Supporting product development, testing and commercialization from lab to market.</p>
+            </div>
+          </li>
+          <li class="expertise-item">
+            <span class="expertise-item-num" aria-hidden="true">05</span>
+            <div class="expertise-item-body">
+              <h3>Quality and optimization</h3>
+              <p>Improving manufacturing efficiency, product quality and compliance through applied materials science.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
+  <!-- ================= BENEFITS (sticky two-column editorial) ================= -->
   <section class="section benefits" aria-labelledby="benefits-title">
     <div class="wrap">
-      <div class="section-head-row">
-        <div>
+      <div class="benefits-layout">
+        <div class="benefits-head reveal">
           <span class="eyebrow">Why clients choose us</span>
-          <h2 class="h2" id="benefits-title" style="margin-top:14px;">Benefits to our clients</h2>
+          <h2 class="h2" id="benefits-title">Benefits to our clients</h2>
+          <p class="lead">
+            Practical support and recommendations tailored to your operational and product goals.
+          </p>
         </div>
-        <p class="lead">
-          Practical support and recommendations tailored to your operational and product goals.
-        </p>
-      </div>
 
-      <div class="benefits-grid">
-        <article class="benefit reveal">
-          <div class="benefit-num" aria-hidden="true">01</div>
-          <h3>Industry experience</h3>
-          <p>Experience in cement research, development and manufacturing.</p>
-        </article>
-        <article class="benefit reveal">
-          <div class="benefit-num" aria-hidden="true">02</div>
-          <h3>Sustainability-focused</h3>
-          <p>Support for lower-carbon and circular-economy approaches.</p>
-        </article>
-        <article class="benefit reveal">
-          <div class="benefit-num" aria-hidden="true">03</div>
-          <h3>Customized solutions</h3>
-          <p>Recommendations tailored to product development, quality and compliance goals.</p>
-        </article>
+        <ul class="benefits-list reveal">
+          <li class="benefit-row">
+            <span class="benefit-row-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Industry experience</h3>
+              <p>Experience in cement research, development and manufacturing.</p>
+            </div>
+          </li>
+          <li class="benefit-row">
+            <span class="benefit-row-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Sustainability-focused</h3>
+              <p>Support for lower-carbon and circular-economy approaches.</p>
+            </div>
+          </li>
+          <li class="benefit-row">
+            <span class="benefit-row-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Customized solutions</h3>
+              <p>Recommendations tailored to product development, quality and compliance goals.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Clinker reduction</span>
-      <span>Low-carbon cement</span>
-      <span>Grinding aids</span>
-      <span>Quality assurance</span>
-      <span>Pozzolanic materials</span>
-      <span>Laboratory standardization</span>
-      <span>Concrete admixtures</span>
-      <span>Clinker reduction</span>
-      <span>Low-carbon cement</span>
-      <span>Grinding aids</span>
-      <span>Quality assurance</span>
-      <span>Pozzolanic materials</span>
-      <span>Laboratory standardization</span>
-      <span>Concrete admixtures</span>
-    </div>
-  </div>
-
+  <!-- ================= SERVICES (dark numbered rows) ================= -->
   <section class="section services" aria-labelledby="services-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">What we do</span>
         <h2 class="h2" id="services-title">Practical services for better cement performance</h2>
         <p class="lead">Support shaped around your plant, product requirements and commercial goals.</p>
       </div>
 
-      <div class="services-grid">
-        <article class="service-card reveal">
-          <span class="num">01 / TRAINING</span>
-          <h3>Training and quality assurance</h3>
-          <p>
-            Training for quality-control teams in cement testing methods and practical
-            assessment of product performance.
-          </p>
-          <p>Support is also available for pozzolanic activity testing of supplementary materials.</p>
-          <a class="more" href="services.html#training">Learn more about training <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
+      <div class="services-list">
+        <a class="service-row reveal" href="services.html#training">
+          <span class="service-row-num" aria-hidden="true">01</span>
+          <div class="service-row-body">
+            <h3>Training and quality assurance</h3>
+            <p>
+              Training for quality-control teams in cement testing methods and practical
+              assessment of product performance. Support is also available for pozzolanic
+              activity testing of supplementary materials.
+            </p>
+          </div>
+          <span class="service-row-link">
+            Learn more <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
 
-        <article class="service-card reveal">
-          <span class="num">02 / OPTIMIZATION</span>
-          <h3>Process optimization</h3>
-          <p>
-            Support to reduce clinker use while maintaining product performance,
-            improving cost efficiency and addressing production-related emissions.
-          </p>
-          <a class="more" href="services.html#process-optimization">Learn more about optimization <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
+        <a class="service-row reveal" href="services.html#process-optimization">
+          <span class="service-row-num" aria-hidden="true">02</span>
+          <div class="service-row-body">
+            <h3>Process optimization</h3>
+            <p>
+              Support to reduce clinker use while maintaining product performance,
+              improving cost efficiency and addressing production-related emissions.
+            </p>
+          </div>
+          <span class="service-row-link">
+            Learn more <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
 
-        <article class="service-card reveal">
-          <span class="num">03 / DEVELOPMENT</span>
-          <h3>Product development and innovation</h3>
-          <p>Support for cement products that respond to customer needs, including:</p>
-          <ul>
-            <li>Lower-carbon cement formulations</li>
-            <li>Performance improvements using alternative materials</li>
-          </ul>
-          <a class="more" href="services.html#product-development">Learn more about product development <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
+        <a class="service-row reveal" href="services.html#product-development">
+          <span class="service-row-num" aria-hidden="true">03</span>
+          <div class="service-row-body">
+            <h3>Product development and innovation</h3>
+            <p>Support for cement products that respond to customer needs, including:</p>
+            <ul>
+              <li>Lower-carbon cement formulations</li>
+              <li>Performance improvements using alternative materials</li>
+            </ul>
+          </div>
+          <span class="service-row-link">
+            Learn more <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
 
-        <article class="service-card reveal">
-          <span class="num">04 / ADDITIVES</span>
-          <h3>Cement additives and grinding aids</h3>
-          <ul>
-            <li><strong>Grinding aids:</strong> selection guidance for grinding aids and performance enhancers.</li>
-            <li><strong>Concrete and precast:</strong> mix-design and admixture-selection support.</li>
-          </ul>
-          <a class="more" href="services.html#additives">Learn more about additives <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
+        <a class="service-row reveal" href="services.html#additives">
+          <span class="service-row-num" aria-hidden="true">04</span>
+          <div class="service-row-body">
+            <h3>Cement additives and grinding aids</h3>
+            <ul>
+              <li><strong>Grinding aids:</strong> selection guidance for grinding aids and performance enhancers.</li>
+              <li><strong>Concrete and precast:</strong> mix-design and admixture-selection support.</li>
+            </ul>
+          </div>
+          <span class="service-row-link">
+            Learn more <span class="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
       </div>
 
       <div class="services-cta">
@@ -1595,20 +1569,47 @@ input:focus-visible,
     </div>
   </section>
 
+  <!-- ================= CTA (split with contact card) ================= -->
   <section class="cta-section" aria-labelledby="cta-title">
     <div class="wrap">
-      <div class="cta-inner">
-        <span class="eyebrow">Let's talk</span>
-        <h2 id="cta-title">Have a production challenge? Let's discuss it.</h2>
-        <p>
-          Tell us about your plant, product-quality or development challenge.
-          We’ll discuss whether our services are a good fit.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="contact.html">
-            Request a consultation <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="btn btn-outline" href="tel:+254721788079">Call +254 721 788 079</a>
+      <div class="cta-card">
+        <div class="cta-layout">
+          <div class="cta-content">
+            <span class="eyebrow">Let's talk</span>
+            <h2 id="cta-title">Have a production challenge? Let's discuss it.</h2>
+            <p>
+              Tell us about your plant, product-quality or development challenge.
+              We'll discuss whether our services are a good fit.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-lime" href="contact.html">
+                Request a consultation <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-contact">
+            <span class="cta-contact-label">Get in touch</span>
+            <a href="tel:+254721788079">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              +254 721 788 079
+            </a>
+            <a href="https://wa.me/254721788079" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.8.97h.01a7.94 7.94 0 0 0 5.6-13.55zM12.05 18.5a6.6 6.6 0 0 1-3.37-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1 1 12.24-3.5 6.62 6.62 0 0 1-6.6 6.6z"/>
+              </svg>
+              WhatsApp us
+            </a>
+            <a href="contact.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              Send an enquiry
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1683,34 +1684,25 @@ document.documentElement.classList.add("js");
 (function () {
   "use strict";
 
-  var $ = function (selector, root) {
-    return (root || document).querySelector(selector);
-  };
-
-  var $$ = function (selector, root) {
-    return Array.prototype.slice.call(
-      (root || document).querySelectorAll(selector)
-    );
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) {
+    return Array.prototype.slice.call((r || document).querySelectorAll(s));
   };
 
   var reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Footer year */
   var year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* Header scroll state */
   var header = $("#siteHeader");
-
   function updateHeader() {
     if (header) header.classList.toggle("scrolled", window.scrollY > 24);
   }
-
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 
-  /* Mobile navigation */
+  /* Navigation */
   var nav = $("#mainNav");
   var menuToggle = $("#navToggle");
   var aboutMenu = $("#aboutMenu");
@@ -1719,23 +1711,19 @@ document.documentElement.classList.add("js");
   function isMobileNav() {
     return window.matchMedia("(max-width: 1024px)").matches;
   }
-
   function setAboutOpen(open) {
     if (!aboutMenu || !aboutToggle) return;
     aboutMenu.classList.toggle("open", open);
     aboutToggle.setAttribute("aria-expanded", String(open));
   }
-
   function setMenuOpen(open, returnFocus) {
     if (!nav || !menuToggle) return;
-
     nav.classList.toggle("open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute(
       "aria-label",
       open ? "Close navigation" : "Open navigation"
     );
-
     if (!open) setAboutOpen(false);
     if (returnFocus) menuToggle.focus();
   }
@@ -1744,20 +1732,17 @@ document.documentElement.classList.add("js");
     menuToggle.addEventListener("click", function () {
       var opening = menuToggle.getAttribute("aria-expanded") !== "true";
       setMenuOpen(opening, false);
-
       if (opening) {
         var firstItem = nav && nav.querySelector("a, button");
         if (firstItem) firstItem.focus();
       }
     });
   }
-
   if (aboutToggle) {
     aboutToggle.addEventListener("click", function () {
       setAboutOpen(aboutToggle.getAttribute("aria-expanded") !== "true");
     });
   }
-
   if (nav) {
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a") && isMobileNav()) {
@@ -1765,15 +1750,12 @@ document.documentElement.classList.add("js");
       }
     });
   }
-
   document.addEventListener("click", function (event) {
     if (aboutMenu && !aboutMenu.contains(event.target)) {
       setAboutOpen(false);
     }
-
     if (
-      nav &&
-      menuToggle &&
+      nav && menuToggle &&
       !nav.contains(event.target) &&
       !menuToggle.contains(event.target) &&
       isMobileNav()
@@ -1781,21 +1763,17 @@ document.documentElement.classList.add("js");
       setMenuOpen(false, false);
     }
   });
-
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
-
     if (aboutMenu && aboutMenu.classList.contains("open")) {
       setAboutOpen(false);
       aboutToggle.focus();
       return;
     }
-
     if (nav && nav.classList.contains("open")) {
       setMenuOpen(false, true);
     }
   });
-
   window.addEventListener("resize", function () {
     if (!isMobileNav()) setMenuOpen(false, false);
   });
@@ -1811,15 +1789,12 @@ document.documentElement.classList.add("js");
 
   function showSlide(index) {
     if (!slides.length) return;
-
     slideIndex = (index + slides.length) % slides.length;
-
     slides.forEach(function (slide, i) {
       var active = i === slideIndex;
       slide.classList.toggle("active", active);
       slide.setAttribute("aria-hidden", String(!active));
     });
-
     if (dotsBox) {
       $$(".slide-dot", dotsBox).forEach(function (dot, i) {
         if (i === slideIndex) dot.setAttribute("aria-current", "true");
@@ -1827,17 +1802,14 @@ document.documentElement.classList.add("js");
       });
     }
   }
-
   function stopSlideshow() {
     if (slideTimer) {
       window.clearInterval(slideTimer);
       slideTimer = null;
     }
   }
-
   function startSlideshow() {
     stopSlideshow();
-
     if (
       !reducedMotion &&
       slides.length > 1 &&
@@ -1850,23 +1822,19 @@ document.documentElement.classList.add("js");
       }, 7000);
     }
   }
-
   if (dotsBox && slides.length > 1) {
     slides.forEach(function (_, index) {
       var button = document.createElement("button");
       button.type = "button";
       button.className = "slide-dot";
       button.setAttribute("aria-label", "Show slide " + (index + 1));
-
       button.addEventListener("click", function () {
         showSlide(index);
         startSlideshow();
       });
-
       dotsBox.appendChild(button);
     });
   }
-
   showSlide(0);
   startSlideshow();
 
@@ -1874,23 +1842,19 @@ document.documentElement.classList.add("js");
     if (document.hidden) stopSlideshow();
     else startSlideshow();
   });
-
   if (hero) {
     hero.addEventListener("mouseenter", function () {
       pointerInHero = true;
       stopSlideshow();
     });
-
     hero.addEventListener("mouseleave", function () {
       pointerInHero = false;
       startSlideshow();
     });
-
     hero.addEventListener("focusin", function () {
       focusInHero = true;
       stopSlideshow();
     });
-
     hero.addEventListener("focusout", function (event) {
       if (!hero.contains(event.relatedTarget)) {
         focusInHero = false;
@@ -1899,50 +1863,8 @@ document.documentElement.classList.add("js");
     });
   }
 
-  /* Accessible tabs */
-  var tabRoot = $("#expertiseTabs");
-
-  if (tabRoot) {
-    var tabs = $$(".tab-btn", tabRoot);
-    var panels = $$(".tab-panel", tabRoot);
-
-    function selectTab(index, moveFocus) {
-      tabs.forEach(function (tab, i) {
-        var selected = i === index;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[i].hidden = !selected;
-      });
-
-      if (moveFocus && tabs[index]) tabs[index].focus();
-    }
-
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () {
-        selectTab(index, false);
-      });
-
-      tab.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          selectTab((index + 1) % tabs.length, true);
-        } else if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          selectTab((index - 1 + tabs.length) % tabs.length, true);
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          selectTab(0, true);
-        } else if (event.key === "End") {
-          event.preventDefault();
-          selectTab(tabs.length - 1, true);
-        }
-      });
-    });
-  }
-
-  /* Reveal content as it enters the viewport */
+  /* Reveal */
   var revealItems = $$(".reveal");
-
   if (!reducedMotion && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries, currentObserver) {
       entries.forEach(function (entry) {
@@ -1951,11 +1873,7 @@ document.documentElement.classList.add("js");
           currentObserver.unobserve(entry.target);
         }
       });
-    }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px"
-    });
-
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     revealItems.forEach(function (element, index) {
       element.style.transitionDelay = (index % 3) * 70 + "ms";
       observer.observe(element);
@@ -1966,10 +1884,9 @@ document.documentElement.classList.add("js");
     });
   }
 
-  /* Intro video: autoplay muted, pause when off-screen, optional sound */
+  /* Intro video */
   var video = $(".intro-media-frame video");
   var soundButton = $("#videoSound");
-
   if (video) {
     if (reducedMotion) {
       video.pause();
@@ -1978,29 +1895,21 @@ document.documentElement.classList.add("js");
       if (soundButton) soundButton.hidden = true;
     } else {
       video.muted = true;
-
       var initialPlay = video.play();
-      if (initialPlay && initialPlay.catch) {
-        initialPlay.catch(function () {});
-      }
-
+      if (initialPlay && initialPlay.catch) initialPlay.catch(function () {});
       if ("IntersectionObserver" in window) {
         var videoObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               var playAttempt = video.play();
-              if (playAttempt && playAttempt.catch) {
-                playAttempt.catch(function () {});
-              }
+              if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
             } else {
               video.pause();
             }
           });
         }, { threshold: 0.25 });
-
         videoObserver.observe(video);
       }
-
       if (soundButton) {
         soundButton.addEventListener("click", function () {
           video.muted = !video.muted;
