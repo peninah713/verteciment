@@ -1197,6 +1197,291 @@ input:focus-visible,
     animation: none;
   }
 }
+
+/* ===== VISUAL UPGRADE ===== */
+
+/* Scroll progress bar (progressive enhancement) */
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--lime), var(--lime-2));
+    content: "";
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+
+/* Floating pill header on desktop */
+@media (min-width: 1025px) {
+  .site-header { padding-top: 10px; }
+  .site-header.scrolled {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .site-header.scrolled::after { display: none; }
+  .site-header .header-inner {
+    width: min(calc(100% - 40px), 1180px);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 24px;
+    border: 1px solid transparent;
+    border-radius: 100px;
+  }
+  .site-header.scrolled .header-inner {
+    min-height: 64px;
+    border-color: rgba(255,255,255,.12);
+    background: rgba(10,46,29,.78);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  }
+}
+
+/* Hero */
+.hero::before {
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 35%, rgba(10,46,29,.78), transparent 70%),
+    linear-gradient(180deg, rgba(6,30,19,.5), rgba(6,30,19,.96));
+}
+.hero-inner { position: relative; }
+.hero-inner::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 30% 40%, #000 20%, transparent 75%);
+  content: "";
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero::after { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-6%, 8%) scale(1.15); }
+}
+.hero h1 em {
+  background: linear-gradient(100deg, var(--lime), #eaffbf, var(--lime-2), var(--lime));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-style: italic;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+.hero-stats {
+  padding: 28px 32px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.btn-lime { box-shadow: 0 0 0 0 rgba(184,242,106,.5), 0 2px 0 rgba(10,46,29,.12); }
+.btn-lime:hover { box-shadow: 0 10px 30px rgba(184,242,106,.45); }
+
+/* Highlight strip */
+.strip-item { transition: background-color .3s ease, transform .3s ease; }
+.strip-item:hover { background: var(--lime-soft); }
+.strip-icon {
+  background: linear-gradient(135deg, var(--lime), var(--lime-2));
+  box-shadow: 0 6px 16px rgba(156,232,69,.4);
+  transition: transform .3s ease;
+}
+.strip-item:hover .strip-icon { transform: rotate(-8deg) scale(1.08); }
+
+/* Intro video */
+.intro-media::before {
+  background: linear-gradient(135deg, var(--lime), var(--forest-2));
+  opacity: .5;
+  transform: rotate(2.5deg);
+}
+.intro-media-frame {
+  border: 1px solid rgba(184,242,106,.55);
+  box-shadow: 0 0 0 8px rgba(184,242,106,.14), var(--shadow-lg);
+}
+.intro-media-frame::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(10,46,29,.45));
+  content: "";
+  pointer-events: none;
+}
+.intro-badge {
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,.5);
+  background: rgba(251,250,246,.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.video-sound {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 100px;
+  background: rgba(10,46,29,.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--paper);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.video-sound:hover,
+.video-sound[aria-pressed="true"] { background: var(--lime); color: var(--forest); }
+
+/* Tabs */
+.tab-list { box-shadow: 0 8px 24px rgba(13,31,22,.06); }
+.tab-btn[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--forest), var(--forest-2));
+  box-shadow: 0 6px 16px rgba(10,46,29,.28);
+}
+.tab-panel {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.tab-panel::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--lime), var(--lime-2));
+  content: "";
+}
+
+/* Spotlight cards */
+.benefit,
+.service-card { position: relative; overflow: hidden; }
+.benefit > *,
+.service-card > * { position: relative; }
+.benefit::before,
+.service-card::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(184,242,106,.28), transparent 60%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.service-card::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(184,242,106,.16), transparent 60%);
+}
+.benefit:hover::before,
+.service-card:hover::before { opacity: 1; }
+.benefit-num {
+  background: linear-gradient(135deg, var(--forest), var(--lime-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-size: 3.25rem;
+}
+.service-card {
+  background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+}
+.service-card:hover { transform: translateY(-4px); }
+.service-card .num {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid rgba(184,242,106,.35);
+  border-radius: 100px;
+  background: rgba(184,242,106,.08);
+}
+.services {
+  background:
+    radial-gradient(ellipse 60% 50% at 90% 0%, rgba(184,242,106,.12), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(184,242,106,.08), transparent 60%),
+    var(--forest);
+}
+
+/* Marquee */
+.marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  background: var(--lime);
+  color: var(--forest);
+  transform: skewY(-1.2deg);
+  margin-block: -8px;
+  position: relative;
+  z-index: 2;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.marquee-track span::after {
+  width: 8px;
+  height: 8px;
+  margin-inline: 28px;
+  border-radius: 50%;
+  background: var(--forest);
+  content: "";
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* CTA: dark variant */
+.cta-inner {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--forest), #0f3d27 60%, var(--forest-2));
+}
+.cta-inner .eyebrow { color: var(--lime); }
+.cta-inner h2 { color: var(--paper); }
+.cta-inner p { color: rgba(251,250,246,.78); }
+.cta-inner .btn-primary { background: var(--lime); color: var(--forest); }
+.cta-inner .btn-primary:hover { background: var(--lime-2); }
+.cta-inner .btn-outline { border-color: rgba(255,255,255,.3); color: var(--paper); }
+.cta-inner .btn-outline:hover { border-color: var(--paper); background: var(--paper); color: var(--forest); }
+
+/* WhatsApp pulse */
+.wa-btn::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  box-shadow: 0 0 0 0 rgba(37,211,102,.55);
+  content: "";
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse { to { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero::after,
+  .hero h1 em,
+  .wa-btn::after { animation: none !important; }
+}
+@media (max-width: 600px) {
+  .hero-stats { padding: 22px 20px; }
+  .marquee { transform: none; margin-block: 0; }
+}
 </style>
 </head>
 
@@ -1336,15 +1621,17 @@ input:focus-visible,
         <div class="intro-media reveal">
           <div class="intro-media-frame">
             <video
-              controls
-              preload="none"
+              autoplay
+              muted
+              loop
               playsinline
+              preload="auto"
+              disablepictureinpicture
               poster="https://vertecimentsconsulting.com/wp-content/uploads/2025/04/verticement-slide-1.jpg"
               aria-label="Introduction to Verteciments Consulting">
               <source src="https://vertecimentsconsulting.com/wp-content/uploads/2025/05/Video-2025-05-19-at-6.09.15-PM.mp4" type="video/mp4">
-              <!-- Add a captions track once a real VTT file is available. -->
-              Your browser does not support the video tag.
             </video>
+            <button class="video-sound" id="videoSound" type="button" aria-pressed="false" aria-label="Unmute video">Sound off</button>
           </div>
           <div class="intro-badge" aria-label="15 or more years of cement expertise">
             <strong>15+</strong>
@@ -1451,6 +1738,13 @@ input:focus-visible,
       </div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Clinker reduction</span><span>Low-carbon cement</span><span>Grinding aids</span><span>Quality assurance</span><span>Pozzolanic materials</span><span>Laboratory standardization</span><span>Concrete admixtures</span>
+      <span>Clinker reduction</span><span>Low-carbon cement</span><span>Grinding aids</span><span>Quality assurance</span><span>Pozzolanic materials</span><span>Laboratory standardization</span><span>Concrete admixtures</span>
+    </div>
+  </div>
 
   <section class="section services" aria-labelledby="services-title">
     <div class="wrap">
@@ -1883,6 +2177,54 @@ document.documentElement.classList.add("js");
       element.classList.add("in");
     });
   }
+
+  /* Video: autoplay, loop, pause off-screen, optional sound */
+  var vid = $(".intro-media-frame video");
+  var snd = $("#videoSound");
+
+  if (vid) {
+    if (reducedMotion) {
+      vid.pause();
+      vid.removeAttribute("autoplay");
+      vid.controls = true;
+      if (snd) snd.hidden = true;
+    } else {
+      vid.muted = true;
+      var firstPlay = vid.play();
+      if (firstPlay && firstPlay.catch) firstPlay.catch(function () {});
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var p = vid.play();
+              if (p && p.catch) p.catch(function () {});
+            } else {
+              vid.pause();
+            }
+          });
+        }, { threshold: 0.25 }).observe(vid);
+      }
+
+      if (snd) {
+        snd.addEventListener("click", function () {
+          vid.muted = !vid.muted;
+          snd.setAttribute("aria-pressed", String(!vid.muted));
+          snd.setAttribute("aria-label", vid.muted ? "Unmute video" : "Mute video");
+          snd.textContent = vid.muted ? "Sound off" : "Sound on";
+        });
+      }
+    }
+  }
+
+  /* Cursor spotlight on cards */
+  $$(".service-card, .benefit").forEach(function (card) {
+    card.addEventListener("pointermove", function (event) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+      card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+    });
+  });
 })();
 </script>
 </body>
