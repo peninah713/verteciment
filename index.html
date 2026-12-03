@@ -128,16 +128,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding-inline: var(--gutter);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border: 0;
-}
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -150,7 +140,8 @@ input:focus-visible,
 .skip-link {
   position: fixed;
   z-index: 10000;
-  top: 12px; left: 12px;
+  top: 12px;
+  left: 12px;
   transform: translateY(-160%);
   padding: 12px 20px;
   border-radius: 100px;
@@ -162,7 +153,7 @@ input:focus-visible,
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* Type helpers */
+/* Type */
 .h2 {
   font-family: var(--font-serif);
   font-size: clamp(1.9rem, 3.6vw, 3rem);
@@ -187,7 +178,8 @@ input:focus-visible,
   text-transform: uppercase;
 }
 .eyebrow::before {
-  width: 20px; height: 2px;
+  width: 20px;
+  height: 2px;
   border-radius: 2px;
   background: var(--forest);
   content: "";
@@ -255,7 +247,7 @@ input:focus-visible,
   color: var(--forest);
 }
 
-/* ---------- Header ---------- */
+/* Header */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -266,9 +258,7 @@ input:focus-visible,
   border-bottom: 1px solid rgba(255,255,255,.08);
   transition: background-color .3s ease;
 }
-.site-header.scrolled {
-  background: rgba(10,46,29,.94);
-}
+.site-header.scrolled { background: rgba(10,46,29,.94); }
 .header-inner {
   display: flex;
   min-height: 76px;
@@ -309,7 +299,8 @@ input:focus-visible,
 .nav-toggle-icon::after {
   position: relative;
   display: block;
-  width: 20px; height: 2px;
+  width: 20px;
+  height: 2px;
   margin-inline: auto;
   border-radius: 2px;
   background: currentColor;
@@ -321,7 +312,7 @@ input:focus-visible,
   content: "";
 }
 .nav-toggle-icon::before { top: -6px; }
-.nav-toggle-icon::after  { top: 6px; }
+.nav-toggle-icon::after { top: 6px; }
 
 .main-nav > ul {
   display: flex;
@@ -350,7 +341,8 @@ input:focus-visible,
 
 .has-sub { position: relative; }
 .sub-toggle::after {
-  width: 6px; height: 6px;
+  width: 6px;
+  height: 6px;
   margin: -3px 0 0 9px;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
@@ -444,7 +436,7 @@ input:focus-visible,
   }
 }
 
-/* ---------- Hero ---------- */
+/* Hero and animated background images */
 .hero {
   position: relative;
   isolation: isolate;
@@ -464,13 +456,18 @@ input:focus-visible,
   background-position: center;
   background-size: cover;
   opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 1.2s ease, transform 9s ease;
-  will-change: opacity, transform;
+  transform: scale(1.02);
+  filter: brightness(.78) saturate(.85);
+  transition:
+    opacity 1.2s ease-in-out,
+    transform 7s cubic-bezier(.2,.65,.3,1),
+    filter 1.2s ease;
+  will-change: opacity, transform, filter;
 }
 .slide.active {
   opacity: 1;
   transform: scale(1.12);
+  filter: brightness(1) saturate(1.08);
 }
 .hero::before {
   position: absolute;
@@ -481,6 +478,33 @@ input:focus-visible,
     linear-gradient(90deg, rgba(6,26,16,.7) 0%, rgba(6,26,16,.2) 70%);
   content: "";
 }
+/* Animated lime light sweep over the hero imagery */
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(184,242,106,.10) 45%,
+    transparent 65%
+  );
+  background-size: 220% 100%;
+  animation: heroLightSweep 9s ease-in-out infinite;
+  content: "";
+  pointer-events: none;
+}
+@keyframes heroLightSweep {
+  0%, 100% {
+    background-position: 100% 0;
+    opacity: .25;
+  }
+  50% {
+    background-position: 0 0;
+    opacity: .8;
+  }
+}
+
 .hero-inner {
   position: relative;
   width: 100%;
@@ -581,7 +605,7 @@ input:focus-visible,
   background: var(--lime);
 }
 
-/* ---------- Strip ---------- */
+/* Strip */
 .strip {
   position: relative;
   z-index: 3;
@@ -623,7 +647,6 @@ input:focus-visible,
   font-family: var(--font-sans);
   font-size: .98rem;
   font-weight: 600;
-  letter-spacing: -.005em;
 }
 .strip-item p {
   color: var(--sage);
@@ -631,7 +654,7 @@ input:focus-visible,
   line-height: 1.6;
 }
 
-/* ---------- Sections ---------- */
+/* Sections */
 .section {
   position: relative;
   padding: clamp(72px, 9vw, 120px) 0;
@@ -651,7 +674,7 @@ input:focus-visible,
 }
 .section-head-row .lead { margin: 0; }
 
-/* ---------- Intro ---------- */
+/* Intro */
 .intro { background: var(--paper); }
 .intro-grid {
   display: grid;
@@ -718,7 +741,10 @@ input:focus-visible,
   transition: background-color .2s ease, color .2s ease;
 }
 .video-sound:hover,
-.video-sound[aria-pressed="true"] { background: var(--lime); color: var(--forest); }
+.video-sound[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--forest);
+}
 
 .intro-body p {
   margin-bottom: 22px;
@@ -762,7 +788,7 @@ input:focus-visible,
   content: "";
 }
 
-/* ---------- Tabs ---------- */
+/* Expertise tabs */
 .expertise { background: var(--paper-2); }
 .tabs { max-width: 960px; margin-inline: auto; }
 .tab-list {
@@ -831,7 +857,7 @@ input:focus-visible,
   font-weight: 600;
 }
 
-/* ---------- Benefits ---------- */
+/* Benefits */
 .benefits { background: var(--paper); }
 .benefits-grid {
   display: grid;
@@ -873,7 +899,7 @@ input:focus-visible,
   line-height: 1.6;
 }
 
-/* ---------- Marquee ---------- */
+/* Scrolling expertise strip */
 .marquee {
   overflow: hidden;
   padding: 16px 0;
@@ -892,7 +918,6 @@ input:focus-visible,
   font-family: var(--font-serif);
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   font-style: italic;
-  font-weight: 400;
   white-space: nowrap;
 }
 .marquee-track span::after {
@@ -903,9 +928,11 @@ input:focus-visible,
   background: var(--lime);
   content: "";
 }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
 
-/* ---------- Services ---------- */
+/* Services */
 .services {
   background:
     radial-gradient(ellipse 50% 40% at 100% 0%, rgba(184,242,106,.08), transparent 60%),
@@ -991,7 +1018,7 @@ input:focus-visible,
   margin-top: 40px;
 }
 
-/* ---------- CTA ---------- */
+/* CTA */
 .cta-section {
   padding-block: clamp(56px, 7vw, 88px);
   background: var(--paper);
@@ -1045,7 +1072,7 @@ input:focus-visible,
   gap: 10px;
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 .site-footer {
   padding-top: 68px;
   background: var(--forest);
@@ -1111,7 +1138,7 @@ input:focus-visible,
 }
 .footer-bottom a:hover { color: var(--lime); }
 
-/* ---------- WhatsApp ---------- */
+/* WhatsApp */
 .wa-btn {
   position: fixed;
   z-index: 900;
@@ -1142,7 +1169,7 @@ input:focus-visible,
   fill: currentColor;
 }
 
-/* ---------- Reveal ---------- */
+/* Scroll reveal */
 .js .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -1154,6 +1181,7 @@ input:focus-visible,
   transform: none;
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -1163,10 +1191,17 @@ input:focus-visible,
   }
   .js .reveal { opacity: 1; transform: none; }
   .hero-content > * { opacity: 1; transform: none; animation: none; }
-  .slide.active { transform: none; }
+  .slide,
+  .slide.active {
+    transform: none;
+    filter: none;
+    transition: opacity .4s ease;
+  }
+  .hero::after { animation: none; }
+  .marquee-track { animation: none; }
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 @media (max-width: 1024px) {
   .intro-grid { grid-template-columns: 1fr; }
   .intro-media { max-width: 560px; }
@@ -1366,7 +1401,14 @@ input:focus-visible,
               aria-label="Introduction to Verteciments Consulting">
               <source src="https://vertecimentsconsulting.com/wp-content/uploads/2025/05/Video-2025-05-19-at-6.09.15-PM.mp4" type="video/mp4">
             </video>
-            <button class="video-sound" id="videoSound" type="button" aria-pressed="false" aria-label="Unmute video">Sound off</button>
+            <button
+              class="video-sound"
+              id="videoSound"
+              type="button"
+              aria-pressed="false"
+              aria-label="Unmute video">
+              Sound off
+            </button>
           </div>
           <div class="intro-badge" aria-label="15 or more years of cement expertise">
             <strong>15+</strong>
@@ -1476,8 +1518,20 @@ input:focus-visible,
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Clinker reduction</span><span>Low-carbon cement</span><span>Grinding aids</span><span>Quality assurance</span><span>Pozzolanic materials</span><span>Laboratory standardization</span><span>Concrete admixtures</span>
-      <span>Clinker reduction</span><span>Low-carbon cement</span><span>Grinding aids</span><span>Quality assurance</span><span>Pozzolanic materials</span><span>Laboratory standardization</span><span>Concrete admixtures</span>
+      <span>Clinker reduction</span>
+      <span>Low-carbon cement</span>
+      <span>Grinding aids</span>
+      <span>Quality assurance</span>
+      <span>Pozzolanic materials</span>
+      <span>Laboratory standardization</span>
+      <span>Concrete admixtures</span>
+      <span>Clinker reduction</span>
+      <span>Low-carbon cement</span>
+      <span>Grinding aids</span>
+      <span>Quality assurance</span>
+      <span>Pozzolanic materials</span>
+      <span>Laboratory standardization</span>
+      <span>Concrete admixtures</span>
     </div>
   </div>
 
@@ -1642,9 +1696,11 @@ document.documentElement.classList.add("js");
   var reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Footer year */
   var year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
+  /* Header scroll state */
   var header = $("#siteHeader");
 
   function updateHeader() {
@@ -1654,6 +1710,7 @@ document.documentElement.classList.add("js");
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 
+  /* Mobile navigation */
   var nav = $("#mainNav");
   var menuToggle = $("#navToggle");
   var aboutMenu = $("#aboutMenu");
@@ -1743,6 +1800,7 @@ document.documentElement.classList.add("js");
     if (!isMobileNav()) setMenuOpen(false, false);
   });
 
+  /* Hero slideshow */
   var slides = $$(".slide");
   var dotsBox = $("#slideDots");
   var hero = $(".hero");
@@ -1841,6 +1899,7 @@ document.documentElement.classList.add("js");
     });
   }
 
+  /* Accessible tabs */
   var tabRoot = $("#expertiseTabs");
 
   if (tabRoot) {
@@ -1881,6 +1940,7 @@ document.documentElement.classList.add("js");
     });
   }
 
+  /* Reveal content as it enters the viewport */
   var revealItems = $$(".reveal");
 
   if (!reducedMotion && "IntersectionObserver" in window) {
@@ -1906,39 +1966,50 @@ document.documentElement.classList.add("js");
     });
   }
 
-  var vid = $(".intro-media-frame video");
-  var snd = $("#videoSound");
+  /* Intro video: autoplay muted, pause when off-screen, optional sound */
+  var video = $(".intro-media-frame video");
+  var soundButton = $("#videoSound");
 
-  if (vid) {
+  if (video) {
     if (reducedMotion) {
-      vid.pause();
-      vid.removeAttribute("autoplay");
-      vid.controls = true;
-      if (snd) snd.hidden = true;
+      video.pause();
+      video.removeAttribute("autoplay");
+      video.controls = true;
+      if (soundButton) soundButton.hidden = true;
     } else {
-      vid.muted = true;
-      var firstPlay = vid.play();
-      if (firstPlay && firstPlay.catch) firstPlay.catch(function () {});
+      video.muted = true;
 
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              var p = vid.play();
-              if (p && p.catch) p.catch(function () {});
-            } else {
-              vid.pause();
-            }
-          });
-        }, { threshold: 0.25 }).observe(vid);
+      var initialPlay = video.play();
+      if (initialPlay && initialPlay.catch) {
+        initialPlay.catch(function () {});
       }
 
-      if (snd) {
-        snd.addEventListener("click", function () {
-          vid.muted = !vid.muted;
-          snd.setAttribute("aria-pressed", String(!vid.muted));
-          snd.setAttribute("aria-label", vid.muted ? "Unmute video" : "Mute video");
-          snd.textContent = vid.muted ? "Sound off" : "Sound on";
+      if ("IntersectionObserver" in window) {
+        var videoObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var playAttempt = video.play();
+              if (playAttempt && playAttempt.catch) {
+                playAttempt.catch(function () {});
+              }
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+
+        videoObserver.observe(video);
+      }
+
+      if (soundButton) {
+        soundButton.addEventListener("click", function () {
+          video.muted = !video.muted;
+          soundButton.setAttribute("aria-pressed", String(!video.muted));
+          soundButton.setAttribute(
+            "aria-label",
+            video.muted ? "Unmute video" : "Mute video"
+          );
+          soundButton.textContent = video.muted ? "Sound off" : "Sound on";
         });
       }
     }
